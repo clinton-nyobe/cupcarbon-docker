@@ -1,24 +1,33 @@
-# Compiled class file
+# CupCarbon download artifact: keep this out of git
+# Download it manually into cupcarbon-src/ before building the container.
+cupcarbon-src/*.zip
+cupcarbon-src/cupcarbon.zip
+
+# Local runtime / generated data
+projects/*
+!projects/.gitkeep
+
+# Common Java / JVM artifacts
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
 *.nar
 *.ear
-*.zip
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Logs and crash dumps
+*.log
 hs_err_pid*
 replay_pid*
+
+# Editor / OS noise
+*.ctxt
+.DS_Store
+Thumbs.db
+.mtj.tmp/
+
+# If you ever add local overrides or secrets, keep them out of git as well
+.env
+.env.*
+docker-compose.override.yml
