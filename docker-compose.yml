@@ -1,0 +1,21 @@
+services:
+  cupcarbon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cupcarbon-sim:v5
+    container_name: cupcarbon
+    ports:
+      - "6080:6080"   # noVNC - open http://localhost:6080/vnc.html in a browser
+      - "5900:5900"   # raw VNC - optional, for a native VNC client instead of the browser
+    volumes:
+      # Persist your .cup project files, imported maps, and simulation logs
+      # on the host so they survive `docker compose down` / image rebuilds.
+      - ./projects:/opt/cupcarbon/projects
+    # Uncomment to cap resources on shared machines:
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: "2.0"
+    #       memory: 2g
+    restart: unless-stopped
